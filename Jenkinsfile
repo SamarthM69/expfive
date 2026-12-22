@@ -12,20 +12,20 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+               bat '"C:\\Python315\\python.exe" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                bat '"C:\\Python315\\python.exe" -m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                bat '"C:\\Python315\\python.exe" app.py'
             }
         }
     }
